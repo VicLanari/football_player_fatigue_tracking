@@ -28,18 +28,24 @@ This repository contains python-based analytics code to load, process, and visua
 
 2. Install dependencies:
    ```bash
-   pip install pandas numpy kloppy matplotlib mplsoccer
+   pip install pandas numpy kloppy matplotlib mplsoccer streamlit plotly seaborn
    ```
 
 ## Usage
 
-Run the analysis script:
+### 📊 Interactive Streamlit Dashboard (Recommended)
+Launch the web interface for an interactive dashboard with Plotly charts, tactical density pitch maps, and CSV exports:
+```bash
+streamlit run app.py
+```
+
+### 💻 Command Line Interface
+Run the raw python analysis script to generate a static report image:
 ```bash
 python3 track_player_load.py
 ```
 
-### Options
-
+#### CLI Options
 - `--file`: Path to the tracking data file (default: `match_tracking_data.dat`).
 - `--provider`: Tracking provider name (default: `statsperform`).
 - `--player`: Target player ID (default: `Player_09`).
@@ -51,9 +57,9 @@ python3 track_player_load.py --use-metrica --player home_11
 ```
 
 ### Self-Contained Fallback
-If the file `match_tracking_data.dat` is missing (and `--use-metrica` is not specified), the script automatically generates a highly realistic, synthetic 90-minute tracking dataset at 25 FPS to demonstrate the load calculations, deceleration flag tracking, and fatigue decay.
+If the file `match_tracking_data.dat` is missing (and `--use-metrica` is not specified), both the CLI script and Streamlit app automatically generate a highly realistic, synthetic 90-minute tracking dataset at 25 FPS to demonstrate the load calculations, deceleration flag tracking, and fatigue decay.
 
 ## Outputs
-Running the script generates a high-quality visualization saved to `player_fatigue_profile.png` showing:
-- A bar chart of sprinting distance covered per 15-minute quarter.
-- A summary card showing total distance, sprinting distance, high-speed running distance, and count of hard decelerations.
+- **Streamlit Web Dashboard**: Renders interactive tabs for Fatigue Profiles, Tactical Pitch Maps, Kinematic timelines, and raw dataframe tables.
+- **Static CLI Visual**: Saves a high-quality visualization to `player_fatigue_profile.png` showing a bar chart of sprinting distance covered per 15-minute quarter with a summary performance card.
+
