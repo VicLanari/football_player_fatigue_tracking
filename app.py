@@ -63,7 +63,7 @@ st.markdown("""
         margin-bottom: 2rem;
     }
 </style>
-""", unsafe_style_html=True)
+""", unsafe_allow_html=True)
 
 # Cache data loading using Streamlit cache mechanisms
 @st.cache_resource(show_spinner=False)
