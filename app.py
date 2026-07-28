@@ -232,7 +232,7 @@ if dataset and target_player:
         <h1>⚽ Player Load Tracking Dashboard</h1>
         <p style='color: #9ca3af; margin:0;'>Sports Science Fatigue Analysis & Kinematic Profiling for <b>{target_player}</b></p>
     </div>
-    """, unsafe_style_html=True)
+    """, unsafe_allow_html=True)
     
     # 1. KPI Cards Row
     total_dist_km = player_df['distance'].sum() / 1000.0
@@ -247,28 +247,28 @@ if dataset and target_player:
             <div class="metric-label">🏃‍♂️ Total Distance</div>
             <div class="metric-value">{total_dist_km:.2f} <span style='font-size:1.25rem; font-weight:normal;'>km</span></div>
         </div>
-        """, unsafe_style_html=True)
+        """, unsafe_allow_html=True)
     with c2:
         st.markdown(f"""
         <div class="stCard">
             <div class="metric-label">⚡ Sprinting Distance (≥7.0 m/s)</div>
             <div class="metric-value" style="color:#f59e0b;">{sprint_dist_m:.1f} <span style='font-size:1.25rem; font-weight:normal;'>m</span></div>
         </div>
-        """, unsafe_style_html=True)
+        """, unsafe_allow_html=True)
     with c3:
         st.markdown(f"""
         <div class="stCard">
             <div class="metric-label">🚀 High Speed Running (≥5.5 m/s)</div>
             <div class="metric-value" style="color:#6ee7b7;">{hsr_dist_m:.1f} <span style='font-size:1.25rem; font-weight:normal;'>m</span></div>
         </div>
-        """, unsafe_style_html=True)
+        """, unsafe_allow_html=True)
     with c4:
         st.markdown(f"""
         <div class="stCard">
             <div class="metric-label">🛑 Hard Decelerations (≤-3 m/s²)</div>
             <div class="metric-value" style="color:#ef4444;">{decel_count}</div>
         </div>
-        """, unsafe_style_html=True)
+        """, unsafe_allow_html=True)
         
     # 2. Main Tabs
     t_fatigue, t_pitch, t_kinematic, t_raw = st.tabs([
